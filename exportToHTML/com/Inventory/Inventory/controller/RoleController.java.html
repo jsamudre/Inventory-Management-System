@@ -1,0 +1,61 @@
+<html>
+<head>
+<title>RoleController.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+RoleController.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">controller</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Role</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">RoleService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">ResponseEntity</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">access</span><span class="s2">.</span><span class="s1">prepost</span><span class="s2">.</span><span class="s1">PreAuthorize</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">web</span><span class="s2">.</span><span class="s1">bind</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.*;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s1">@RestController</span>
+<span class="s1">@RequestMapping</span><span class="s2">(</span><span class="s3">&quot;/api/roles&quot;</span><span class="s2">)</span>
+<span class="s0">public class </span><span class="s1">RoleController </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">RoleService roleService</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">RoleController</span><span class="s2">(</span><span class="s1">RoleService roleService</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">roleService </span><span class="s2">= </span><span class="s1">roleService</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Add Role – only ADMIN can add new roles</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasRole('ADMIN')&quot;</span><span class="s2">)</span>
+    <span class="s1">@PostMapping</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">Role</span><span class="s2">&gt; </span><span class="s1">addRole</span><span class="s2">(</span><span class="s1">@RequestBody Role role</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">roleService</span><span class="s2">.</span><span class="s1">saveRole</span><span class="s2">(</span><span class="s1">role</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Get All Roles – ADMIN and DEALER can view roles</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasAnyRole('ADMIN','DEALER')&quot;</span><span class="s2">)</span>
+    <span class="s1">@GetMapping</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Role</span><span class="s2">&gt;&gt; </span><span class="s1">getAllRoles</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">roleService</span><span class="s2">.</span><span class="s1">getAllRoles</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Get Role by Name – ADMIN only</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasRole('ADMIN')&quot;</span><span class="s2">)</span>
+    <span class="s1">@GetMapping</span><span class="s2">(</span><span class="s3">&quot;/{name}&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">Role</span><span class="s2">&gt; </span><span class="s1">getRoleByName</span><span class="s2">(</span><span class="s1">@PathVariable String name</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">roleService</span><span class="s2">.</span><span class="s1">findByName</span><span class="s2">(</span><span class="s1">name</span><span class="s2">));</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

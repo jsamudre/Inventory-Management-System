@@ -1,0 +1,107 @@
+<html>
+<head>
+<title>JwtUtil.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+JwtUtil.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">security</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">jsonwebtoken</span><span class="s2">.</span><span class="s1">Claims</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">jsonwebtoken</span><span class="s2">.</span><span class="s1">Jwts</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">jsonwebtoken</span><span class="s2">.</span><span class="s1">SignatureAlgorithm</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">jsonwebtoken</span><span class="s2">.</span><span class="s1">io</span><span class="s2">.</span><span class="s1">Decoders</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">jsonwebtoken</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">Keys</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">userdetails</span><span class="s2">.</span><span class="s1">UserDetails</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Component</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">Key</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Date</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">HashMap</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Map</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">function</span><span class="s2">.</span><span class="s1">Function</span><span class="s2">;</span>
+
+<span class="s1">@Component</span>
+<span class="s0">public class </span><span class="s1">JwtUtil </span><span class="s2">{</span>
+
+    <span class="s3">// ✅ Use a long, Base64-encoded secret key (fixed, not generated each time)</span>
+    <span class="s0">private static final </span><span class="s1">String SECRET_KEY </span><span class="s2">= </span><span class="s4">&quot;4B6250655368566D597133743677397A24432646294A404E635266556A586E32&quot;</span><span class="s2">;</span>
+
+    <span class="s3">// ✅ Generate Token (Email + Role)</span>
+    <span class="s0">public </span><span class="s1">String generateToken</span><span class="s2">(</span><span class="s1">String email</span><span class="s2">, </span><span class="s1">String role</span><span class="s2">) {</span>
+        <span class="s1">Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Object</span><span class="s2">&gt; </span><span class="s1">claims </span><span class="s2">= </span><span class="s0">new </span><span class="s1">HashMap</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">claims</span><span class="s2">.</span><span class="s1">put</span><span class="s2">(</span><span class="s4">&quot;role&quot;</span><span class="s2">, </span><span class="s1">role</span><span class="s2">); </span><span class="s3">// store role in token</span>
+        <span class="s0">return </span><span class="s1">createToken</span><span class="s2">(</span><span class="s1">claims</span><span class="s2">, </span><span class="s1">email</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// 🏗 Create JWT</span>
+    <span class="s0">private </span><span class="s1">String createToken</span><span class="s2">(</span><span class="s1">Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Object</span><span class="s2">&gt; </span><span class="s1">claims</span><span class="s2">, </span><span class="s1">String subject</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">Jwts</span><span class="s2">.</span><span class="s1">builder</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">setClaims</span><span class="s2">(</span><span class="s1">claims</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">setSubject</span><span class="s2">(</span><span class="s1">subject</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">setIssuedAt</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Date</span><span class="s2">())</span>
+                <span class="s2">.</span><span class="s1">setExpiration</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Date</span><span class="s2">(</span><span class="s1">System</span><span class="s2">.</span><span class="s1">currentTimeMillis</span><span class="s2">() + </span><span class="s5">86400000</span><span class="s2">)) </span><span class="s3">// 1 day validity</span>
+                <span class="s2">.</span><span class="s1">signWith</span><span class="s2">(</span><span class="s1">getSignKey</span><span class="s2">(), </span><span class="s1">SignatureAlgorithm</span><span class="s2">.</span><span class="s1">HS256</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">compact</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// 🗝 Decode the fixed secret key</span>
+    <span class="s0">private </span><span class="s1">Key getSignKey</span><span class="s2">() {</span>
+        <span class="s0">byte</span><span class="s2">[] </span><span class="s1">keyBytes </span><span class="s2">= </span><span class="s1">Decoders</span><span class="s2">.</span><span class="s1">BASE64</span><span class="s2">.</span><span class="s1">decode</span><span class="s2">(</span><span class="s1">SECRET_KEY</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">Keys</span><span class="s2">.</span><span class="s1">hmacShaKeyFor</span><span class="s2">(</span><span class="s1">keyBytes</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// 🔍 Extract Email (Subject)</span>
+    <span class="s0">public </span><span class="s1">String extractUsername</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">extractClaim</span><span class="s2">(</span><span class="s1">token</span><span class="s2">, </span><span class="s1">Claims::getSubject</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// 🔍 Extract Role</span>
+    <span class="s0">public </span><span class="s1">String extractRole</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">extractAllClaims</span><span class="s2">(</span><span class="s1">token</span><span class="s2">).</span><span class="s1">get</span><span class="s2">(</span><span class="s4">&quot;role&quot;</span><span class="s2">, </span><span class="s1">String</span><span class="s2">.</span><span class="s0">class</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ✅ Validate Token</span>
+    <span class="s0">public boolean </span><span class="s1">validateToken</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">, </span><span class="s1">UserDetails userDetails</span><span class="s2">) {</span>
+        <span class="s0">final </span><span class="s1">String username </span><span class="s2">= </span><span class="s1">extractUsername</span><span class="s2">(</span><span class="s1">token</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s2">(</span><span class="s1">username</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">userDetails</span><span class="s2">.</span><span class="s1">getUsername</span><span class="s2">()) &amp;&amp; !</span><span class="s1">isTokenExpired</span><span class="s2">(</span><span class="s1">token</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// 🧾 Extract a specific claim</span>
+    <span class="s0">public </span><span class="s2">&lt;</span><span class="s1">T</span><span class="s2">&gt; </span><span class="s1">T extractClaim</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">, </span><span class="s1">Function</span><span class="s2">&lt;</span><span class="s1">Claims</span><span class="s2">, </span><span class="s1">T</span><span class="s2">&gt; </span><span class="s1">claimsResolver</span><span class="s2">) {</span>
+        <span class="s0">final </span><span class="s1">Claims claims </span><span class="s2">= </span><span class="s1">extractAllClaims</span><span class="s2">(</span><span class="s1">token</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">claimsResolver</span><span class="s2">.</span><span class="s1">apply</span><span class="s2">(</span><span class="s1">claims</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// 🗂 Extract all claims</span>
+    <span class="s0">private </span><span class="s1">Claims extractAllClaims</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">Jwts</span><span class="s2">.</span><span class="s1">parserBuilder</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">setSigningKey</span><span class="s2">(</span><span class="s1">getSignKey</span><span class="s2">())</span>
+                <span class="s2">.</span><span class="s1">build</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">parseClaimsJws</span><span class="s2">(</span><span class="s1">token</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">getBody</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ⏳ Check Token Expired</span>
+    <span class="s0">private boolean </span><span class="s1">isTokenExpired</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">extractExpiration</span><span class="s2">(</span><span class="s1">token</span><span class="s2">).</span><span class="s1">before</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Date</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Date extractExpiration</span><span class="s2">(</span><span class="s1">String token</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">extractClaim</span><span class="s2">(</span><span class="s1">token</span><span class="s2">, </span><span class="s1">Claims::getExpiration</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

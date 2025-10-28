@@ -1,0 +1,52 @@
+<html>
+<head>
+<title>UserMapper.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UserMapper.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">mapper</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">UserDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Role</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">User</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mapstruct</span><span class="s2">.</span><span class="s1">Mapper</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mapstruct</span><span class="s2">.</span><span class="s1">Mapping</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">mapstruct</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">Mappers</span><span class="s2">;</span>
+
+<span class="s1">@Mapper</span><span class="s2">(</span><span class="s1">componentModel </span><span class="s2">= </span><span class="s3">&quot;spring&quot;</span><span class="s2">)</span>
+<span class="s0">public interface </span><span class="s1">UserMapper </span><span class="s2">{</span>
+
+    <span class="s1">UserMapper INSTANCE </span><span class="s2">= </span><span class="s1">Mappers</span><span class="s2">.</span><span class="s1">getMapper</span><span class="s2">(</span><span class="s1">UserMapper</span><span class="s2">.</span><span class="s0">class</span><span class="s2">);</span>
+
+    <span class="s4">// ✅ Convert Entity → DTO (Role object → String)</span>
+    <span class="s1">@Mapping</span><span class="s2">(</span><span class="s1">target </span><span class="s2">= </span><span class="s3">&quot;role&quot;</span><span class="s2">, </span><span class="s1">source </span><span class="s2">= </span><span class="s3">&quot;role.name&quot;</span><span class="s2">)</span>
+    <span class="s1">UserDTO toUserDTO</span><span class="s2">(</span><span class="s1">User user</span><span class="s2">);</span>
+
+    <span class="s4">// ✅ Convert DTO → Entity (String → Role object)</span>
+    <span class="s1">@Mapping</span><span class="s2">(</span><span class="s1">target </span><span class="s2">= </span><span class="s3">&quot;role&quot;</span><span class="s2">, </span><span class="s1">expression </span><span class="s2">= </span><span class="s3">&quot;java(mapRole(userDTO.getRole()))&quot;</span><span class="s2">)</span>
+    <span class="s1">User toUserEntity</span><span class="s2">(</span><span class="s1">UserDTO userDTO</span><span class="s2">);</span>
+
+    <span class="s4">// ✅ Helper method for mapping String role → Role object</span>
+    <span class="s0">default </span><span class="s1">Role mapRole</span><span class="s2">(</span><span class="s1">String roleName</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">roleName </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">roleName</span><span class="s2">.</span><span class="s1">isBlank</span><span class="s2">()) {</span>
+            <span class="s0">return null</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s1">Role role </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Role</span><span class="s2">();</span>
+        <span class="s1">role</span><span class="s2">.</span><span class="s1">setName</span><span class="s2">(</span><span class="s1">roleName</span><span class="s2">.</span><span class="s1">toUpperCase</span><span class="s2">()); </span><span class="s4">// normalize to uppercase (ADMIN, USER)</span>
+        <span class="s0">return </span><span class="s1">role</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

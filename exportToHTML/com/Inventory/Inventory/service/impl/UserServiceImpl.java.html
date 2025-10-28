@@ -1,0 +1,146 @@
+<html>
+<head>
+<title>UserServiceImpl.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UserServiceImpl.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">impl</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">UserDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">mapper</span><span class="s2">.</span><span class="s1">UserMapper</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Role</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">User</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">repository</span><span class="s2">.</span><span class="s1">RoleRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">repository</span><span class="s2">.</span><span class="s1">UserRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">UserService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">crypto</span><span class="s2">.</span><span class="s1">password</span><span class="s2">.</span><span class="s1">PasswordEncoder</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">.</span><span class="s1">Collectors</span><span class="s2">;</span>
+
+<span class="s1">@Service</span>
+<span class="s0">public class </span><span class="s1">UserServiceImpl </span><span class="s0">implements </span><span class="s1">UserService </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">UserRepository userRepository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">UserMapper userMapper</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">RoleRepository roleRepository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">PasswordEncoder passwordEncoder</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">UserServiceImpl</span><span class="s2">(</span><span class="s1">UserRepository userRepository</span><span class="s2">,</span>
+                           <span class="s1">UserMapper userMapper</span><span class="s2">,</span>
+                           <span class="s1">RoleRepository roleRepository</span><span class="s2">,</span>
+                           <span class="s1">PasswordEncoder passwordEncoder</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">userRepository </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">userMapper </span><span class="s2">= </span><span class="s1">userMapper</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">roleRepository </span><span class="s2">= </span><span class="s1">roleRepository</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">passwordEncoder </span><span class="s2">= </span><span class="s1">passwordEncoder</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ✅ CREATE USER</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">UserDTO createUser</span><span class="s2">(</span><span class="s1">UserDTO userDTO</span><span class="s2">) {</span>
+
+        <span class="s3">// 1️⃣ Check for duplicate email</span>
+        <span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">User</span><span class="s2">&gt; </span><span class="s1">existingUserOpt </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findByEmail</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">existingUserOpt</span><span class="s2">.</span><span class="s1">isPresent</span><span class="s2">()) {</span>
+            <span class="s0">throw new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s4">&quot;User already exists with email: &quot; </span><span class="s2">+ </span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// 2️⃣ Assign default role if missing</span>
+        <span class="s1">String roleName </span><span class="s2">= (</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">() == </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">().</span><span class="s1">isBlank</span><span class="s2">())</span>
+                <span class="s2">? </span><span class="s4">&quot;USER&quot;</span>
+                <span class="s2">: </span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">();</span>
+
+        <span class="s3">// 3️⃣ Fetch role from DB</span>
+        <span class="s1">Role role </span><span class="s2">= </span><span class="s1">roleRepository</span><span class="s2">.</span><span class="s1">findByName</span><span class="s2">(</span><span class="s1">roleName</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">role </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s0">throw new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s4">&quot;Invalid or missing role: &quot; </span><span class="s2">+ </span><span class="s1">roleName </span><span class="s2">+</span>
+                    <span class="s4">&quot;. Please create this role first in /api/roles.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// 4️⃣ Convert DTO → Entity</span>
+        <span class="s1">User user </span><span class="s2">= </span><span class="s1">userMapper</span><span class="s2">.</span><span class="s1">toUserEntity</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">);</span>
+
+        <span class="s3">// 5️⃣ Encrypt password</span>
+        <span class="s1">user</span><span class="s2">.</span><span class="s1">setPassword</span><span class="s2">(</span><span class="s1">passwordEncoder</span><span class="s2">.</span><span class="s1">encode</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">()));</span>
+
+        <span class="s3">// 6️⃣ Assign role</span>
+        <span class="s1">user</span><span class="s2">.</span><span class="s1">setRole</span><span class="s2">(</span><span class="s1">role</span><span class="s2">);</span>
+
+        <span class="s3">// 7️⃣ Save to DB</span>
+        <span class="s1">User savedUser </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">user</span><span class="s2">);</span>
+
+        <span class="s3">// 8️⃣ Return as DTO</span>
+        <span class="s0">return </span><span class="s1">userMapper</span><span class="s2">.</span><span class="s1">toUserDTO</span><span class="s2">(</span><span class="s1">savedUser</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ✅ UPDATE USER</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">UserDTO updateUser</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">, </span><span class="s1">UserDTO userDTO</span><span class="s2">) {</span>
+        <span class="s1">User existingUser </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">RuntimeException</span><span class="s2">(</span><span class="s4">&quot;User not found with id: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">));</span>
+
+        <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setUsername</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getUsername</span><span class="s2">());</span>
+        <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setEmail</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setMobileNo</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getMobileNo</span><span class="s2">());</span>
+        <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setAddress</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getAddress</span><span class="s2">());</span>
+        <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">());</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">() != </span><span class="s0">null </span><span class="s2">&amp;&amp; !</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">().</span><span class="s1">isBlank</span><span class="s2">()) {</span>
+            <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setPassword</span><span class="s2">(</span><span class="s1">passwordEncoder</span><span class="s2">.</span><span class="s1">encode</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getPassword</span><span class="s2">()));</span>
+        <span class="s2">}</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">() != </span><span class="s0">null </span><span class="s2">&amp;&amp; !</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">().</span><span class="s1">isBlank</span><span class="s2">()) {</span>
+            <span class="s1">Role role </span><span class="s2">= </span><span class="s1">roleRepository</span><span class="s2">.</span><span class="s1">findByName</span><span class="s2">(</span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">());</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">role </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s0">throw new </span><span class="s1">IllegalArgumentException</span><span class="s2">(</span><span class="s4">&quot;Invalid role: &quot; </span><span class="s2">+ </span><span class="s1">userDTO</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">());</span>
+            <span class="s2">}</span>
+            <span class="s1">existingUser</span><span class="s2">.</span><span class="s1">setRole</span><span class="s2">(</span><span class="s1">role</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">User updatedUser </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">existingUser</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">userMapper</span><span class="s2">.</span><span class="s1">toUserDTO</span><span class="s2">(</span><span class="s1">updatedUser</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ✅ GET USER BY ID</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">UserDTO getUserById</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">) {</span>
+        <span class="s1">User user </span><span class="s2">= </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">RuntimeException</span><span class="s2">(</span><span class="s4">&quot;User not found with id: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">));</span>
+        <span class="s0">return </span><span class="s1">userMapper</span><span class="s2">.</span><span class="s1">toUserDTO</span><span class="s2">(</span><span class="s1">user</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ✅ GET ALL USERS</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">UserDTO</span><span class="s2">&gt; </span><span class="s1">getAllUsers</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">findAll</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">stream</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">userMapper::toUserDTO</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">collect</span><span class="s2">(</span><span class="s1">Collectors</span><span class="s2">.</span><span class="s1">toList</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ✅ DELETE USER</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">deleteUser</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">userRepository</span><span class="s2">.</span><span class="s1">existsById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)) {</span>
+            <span class="s0">throw new </span><span class="s1">RuntimeException</span><span class="s2">(</span><span class="s4">&quot;User not found with id: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s1">userRepository</span><span class="s2">.</span><span class="s1">deleteById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

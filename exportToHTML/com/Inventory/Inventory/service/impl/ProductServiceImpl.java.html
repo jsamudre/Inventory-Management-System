@@ -1,0 +1,214 @@
+<html>
+<head>
+<title>ProductServiceImpl.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ProductServiceImpl.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">impl</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">ProductDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">mapper</span><span class="s2">.</span><span class="s1">ProductMapper</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Product</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">TransactionLog</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">repository</span><span class="s2">.</span><span class="s1">ProductRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">repository</span><span class="s2">.</span><span class="s1">TransactionLogRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">EmailService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">ProductService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">lombok</span><span class="s2">.</span><span class="s1">RequiredArgsConstructor</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">beans</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Value</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">domain</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">HttpStatus</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Service</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">web</span><span class="s2">.</span><span class="s1">server</span><span class="s2">.</span><span class="s1">ResponseStatusException</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">BigDecimal</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDateTime</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">.</span><span class="s1">Collectors</span><span class="s2">;</span>
+
+<span class="s1">@Service</span>
+<span class="s1">@RequiredArgsConstructor</span>
+<span class="s0">public class </span><span class="s1">ProductServiceImpl </span><span class="s0">implements </span><span class="s1">ProductService </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">ProductRepository productRepository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">ProductMapper productMapper</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">TransactionLogRepository transactionLogRepository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">EmailService emailService</span><span class="s2">; </span><span class="s3">// ✅ Injected email service</span>
+
+    <span class="s1">@Value</span><span class="s2">(</span><span class="s4">&quot;${app.admin.email:admin@example.com}&quot;</span><span class="s2">)</span>
+    <span class="s0">private </span><span class="s1">String adminEmail</span><span class="s2">;</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Add Product (Admin Only)</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">ProductDTO addProduct</span><span class="s2">(</span><span class="s1">ProductDTO productDTO</span><span class="s2">) {</span>
+        <span class="s1">Product product </span><span class="s2">= </span><span class="s1">productMapper</span><span class="s2">.</span><span class="s1">toEntity</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">);</span>
+        <span class="s1">Product savedProduct </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">product</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">productMapper</span><span class="s2">.</span><span class="s1">toDTO</span><span class="s2">(</span><span class="s1">savedProduct</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Get Product by ID (All Roles)</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">ProductDTO getProductById</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">) {</span>
+        <span class="s1">Product product </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ResponseStatusException</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">NOT_FOUND</span><span class="s2">,</span>
+                        <span class="s4">&quot;❌ Product not found with ID: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">));</span>
+        <span class="s0">return </span><span class="s1">productMapper</span><span class="s2">.</span><span class="s1">toDTO</span><span class="s2">(</span><span class="s1">product</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Get All Products (All Roles)</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">Page</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt; </span><span class="s1">getAllProducts</span><span class="s2">(</span><span class="s1">String category</span><span class="s2">, </span><span class="s1">String brand</span><span class="s2">, </span><span class="s1">Double minPrice</span><span class="s2">, </span><span class="s1">Double maxPrice</span><span class="s2">, </span><span class="s0">int </span><span class="s1">page</span><span class="s2">, </span><span class="s0">int </span><span class="s1">size</span><span class="s2">) {</span>
+        <span class="s1">Pageable pageable </span><span class="s2">= </span><span class="s1">PageRequest</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">page</span><span class="s2">, </span><span class="s1">size</span><span class="s2">);</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Product</span><span class="s2">&gt; </span><span class="s1">allProducts </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">findAll</span><span class="s2">();</span>
+
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Product</span><span class="s2">&gt; </span><span class="s1">filteredProducts </span><span class="s2">= </span><span class="s1">allProducts</span><span class="s2">.</span><span class="s1">stream</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">p -&gt; category </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getCategory</span><span class="s2">().</span><span class="s1">equalsIgnoreCase</span><span class="s2">(</span><span class="s1">category</span><span class="s2">))</span>
+                <span class="s2">.</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">p -&gt; brand </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getBrand</span><span class="s2">().</span><span class="s1">equalsIgnoreCase</span><span class="s2">(</span><span class="s1">brand</span><span class="s2">))</span>
+                <span class="s2">.</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">p -&gt; minPrice </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getPrice</span><span class="s2">().</span><span class="s1">compareTo</span><span class="s2">(</span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">minPrice</span><span class="s2">)) &gt;= </span><span class="s5">0</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">p -&gt; maxPrice </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getPrice</span><span class="s2">().</span><span class="s1">compareTo</span><span class="s2">(</span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">maxPrice</span><span class="s2">)) &lt;= </span><span class="s5">0</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">collect</span><span class="s2">(</span><span class="s1">Collectors</span><span class="s2">.</span><span class="s1">toList</span><span class="s2">());</span>
+
+        <span class="s0">int </span><span class="s1">start </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">((</span><span class="s0">int</span><span class="s2">) </span><span class="s1">pageable</span><span class="s2">.</span><span class="s1">getOffset</span><span class="s2">(), </span><span class="s1">filteredProducts</span><span class="s2">.</span><span class="s1">size</span><span class="s2">());</span>
+        <span class="s0">int </span><span class="s1">end </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">start </span><span class="s2">+ </span><span class="s1">pageable</span><span class="s2">.</span><span class="s1">getPageSize</span><span class="s2">(), </span><span class="s1">filteredProducts</span><span class="s2">.</span><span class="s1">size</span><span class="s2">());</span>
+
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt; </span><span class="s1">pagedProducts </span><span class="s2">= </span><span class="s1">filteredProducts</span><span class="s2">.</span><span class="s1">subList</span><span class="s2">(</span><span class="s1">start</span><span class="s2">, </span><span class="s1">end</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">stream</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">productMapper::toDTO</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">collect</span><span class="s2">(</span><span class="s1">Collectors</span><span class="s2">.</span><span class="s1">toList</span><span class="s2">());</span>
+
+        <span class="s0">return new </span><span class="s1">PageImpl</span><span class="s2">&lt;&gt;(</span><span class="s1">pagedProducts</span><span class="s2">, </span><span class="s1">pageable</span><span class="s2">, </span><span class="s1">filteredProducts</span><span class="s2">.</span><span class="s1">size</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Update Product (Admin Only)</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">ProductDTO updateProduct</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">, </span><span class="s1">ProductDTO productDTO</span><span class="s2">) {</span>
+        <span class="s1">Product existingProduct </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ResponseStatusException</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">NOT_FOUND</span><span class="s2">,</span>
+                        <span class="s4">&quot;❌ Product not found with ID: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">));</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">() != </span><span class="s0">null</span><span class="s2">) </span><span class="s1">existingProduct</span><span class="s2">.</span><span class="s1">setName</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">());</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getDescription</span><span class="s2">() != </span><span class="s0">null</span><span class="s2">) </span><span class="s1">existingProduct</span><span class="s2">.</span><span class="s1">setDescription</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getDescription</span><span class="s2">());</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getCategory</span><span class="s2">() != </span><span class="s0">null</span><span class="s2">) </span><span class="s1">existingProduct</span><span class="s2">.</span><span class="s1">setCategory</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getCategory</span><span class="s2">());</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getBrand</span><span class="s2">() != </span><span class="s0">null</span><span class="s2">) </span><span class="s1">existingProduct</span><span class="s2">.</span><span class="s1">setBrand</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getBrand</span><span class="s2">());</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getPrice</span><span class="s2">() != </span><span class="s0">null</span><span class="s2">) </span><span class="s1">existingProduct</span><span class="s2">.</span><span class="s1">setPrice</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getPrice</span><span class="s2">());</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getQuantity</span><span class="s2">() != </span><span class="s0">null</span><span class="s2">) </span><span class="s1">existingProduct</span><span class="s2">.</span><span class="s1">setQuantity</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getQuantity</span><span class="s2">());</span>
+
+        <span class="s1">Product updatedProduct </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">existingProduct</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">productMapper</span><span class="s2">.</span><span class="s1">toDTO</span><span class="s2">(</span><span class="s1">updatedProduct</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Delete Product (Admin Only)</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">deleteProduct</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">) {</span>
+        <span class="s1">Product product </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ResponseStatusException</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">NOT_FOUND</span><span class="s2">,</span>
+                        <span class="s4">&quot;❌ Product not found with ID: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">));</span>
+        <span class="s1">productRepository</span><span class="s2">.</span><span class="s1">delete</span><span class="s2">(</span><span class="s1">product</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Update Stock (Dealer Only)</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">updateStock</span><span class="s2">(</span><span class="s1">Long productId</span><span class="s2">, </span><span class="s0">int </span><span class="s1">change</span><span class="s2">, </span><span class="s1">Long userId</span><span class="s2">) {</span>
+        <span class="s1">Product product </span><span class="s2">= </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">productId</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ResponseStatusException</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">NOT_FOUND</span><span class="s2">,</span>
+                        <span class="s4">&quot;❌ Product not found with ID: &quot; </span><span class="s2">+ </span><span class="s1">productId</span><span class="s2">));</span>
+
+        <span class="s0">int </span><span class="s1">newQuantity </span><span class="s2">= </span><span class="s1">product</span><span class="s2">.</span><span class="s1">getQuantity</span><span class="s2">() + </span><span class="s1">change</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">newQuantity </span><span class="s2">&lt; </span><span class="s5">0</span><span class="s2">) {</span>
+            <span class="s0">throw new </span><span class="s1">ResponseStatusException</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">BAD_REQUEST</span><span class="s2">,</span>
+                    <span class="s4">&quot;❌ Stock cannot be negative! Current: &quot; </span><span class="s2">+ </span><span class="s1">product</span><span class="s2">.</span><span class="s1">getQuantity</span><span class="s2">() + </span><span class="s4">&quot;, Change: &quot; </span><span class="s2">+ </span><span class="s1">change</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">product</span><span class="s2">.</span><span class="s1">setQuantity</span><span class="s2">(</span><span class="s1">newQuantity</span><span class="s2">);</span>
+        <span class="s1">productRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">product</span><span class="s2">);</span>
+
+        <span class="s3">// 🧾 Log transaction</span>
+        <span class="s1">TransactionLog log </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TransactionLog</span><span class="s2">();</span>
+        <span class="s1">log</span><span class="s2">.</span><span class="s1">setProductId</span><span class="s2">(</span><span class="s1">productId</span><span class="s2">);</span>
+        <span class="s1">log</span><span class="s2">.</span><span class="s1">setUserId</span><span class="s2">(</span><span class="s1">userId</span><span class="s2">);</span>
+        <span class="s1">log</span><span class="s2">.</span><span class="s1">setQuantityChanged</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">change</span><span class="s2">));</span>
+        <span class="s1">log</span><span class="s2">.</span><span class="s1">setChangeType</span><span class="s2">(</span><span class="s1">change </span><span class="s2">&gt; </span><span class="s5">0 </span><span class="s2">? </span><span class="s4">&quot;INCREASE&quot; </span><span class="s2">: </span><span class="s4">&quot;DECREASE&quot;</span><span class="s2">);</span>
+        <span class="s1">log</span><span class="s2">.</span><span class="s1">setCreatedAt</span><span class="s2">(</span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">now</span><span class="s2">());</span>
+        <span class="s1">transactionLogRepository</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">log</span><span class="s2">);</span>
+
+        <span class="s3">// 🚨 Check for low stock and send alert</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">product</span><span class="s2">.</span><span class="s1">getMinStockLevel</span><span class="s2">() != </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">newQuantity </span><span class="s2">&lt; </span><span class="s1">product</span><span class="s2">.</span><span class="s1">getMinStockLevel</span><span class="s2">()) {</span>
+            <span class="s1">ProductDTO productDTO </span><span class="s2">= </span><span class="s1">productMapper</span><span class="s2">.</span><span class="s1">toDTO</span><span class="s2">(</span><span class="s1">product</span><span class="s2">);</span>
+            <span class="s1">sendLowStockAlertEmail</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;🧾 Transaction logged → Product ID: &quot; </span><span class="s2">+ </span><span class="s1">productId </span><span class="s2">+</span>
+                <span class="s4">&quot;, Change: &quot; </span><span class="s2">+ </span><span class="s1">change </span><span class="s2">+ </span><span class="s4">&quot;, User ID: &quot; </span><span class="s2">+ </span><span class="s1">userId</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Get Low-Stock Products</span>
+    <span class="s3">// =========================</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt; </span><span class="s1">getLowStockProducts</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">productRepository</span><span class="s2">.</span><span class="s1">findAll</span><span class="s2">().</span><span class="s1">stream</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">filter</span><span class="s2">(</span><span class="s1">p -&gt; p</span><span class="s2">.</span><span class="s1">getMinStockLevel</span><span class="s2">() != </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getQuantity</span><span class="s2">() &lt; </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getMinStockLevel</span><span class="s2">())</span>
+                <span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">productMapper::toDTO</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">collect</span><span class="s2">(</span><span class="s1">Collectors</span><span class="s2">.</span><span class="s1">toList</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// =========================</span>
+    <span class="s3">// Helper: Send Low Stock Alert Email (private helper)</span>
+    <span class="s3">// =========================</span>
+    <span class="s0">private void </span><span class="s1">sendLowStockAlertEmail</span><span class="s2">(</span><span class="s1">ProductDTO productDTO</span><span class="s2">) {</span>
+        <span class="s1">String subject </span><span class="s2">= </span><span class="s4">&quot;⚠️ Low Stock Alert: &quot; </span><span class="s2">+ </span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">();</span>
+        <span class="s1">String message </span><span class="s2">= </span><span class="s1">String</span><span class="s2">.</span><span class="s1">format</span><span class="s2">(</span><span class="s4">&quot;&quot;&quot; 
+                Dear Admin, 
+                 
+                The stock level for the following product has dropped below the minimum threshold: 
+                 
+                📦 Product: %s 
+                🏷️ Category: %s 
+                💰 Price: %s 
+                🧮 Quantity: %d 
+                🚨 Minimum Stock Level: %d 
+                 
+                Please restock soon to avoid unavailability. 
+                 
+                Regards, 
+                Inventory Management System 
+                &quot;&quot;&quot;</span><span class="s2">,</span>
+                <span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">(),</span>
+                <span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getCategory</span><span class="s2">(),</span>
+                <span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getPrice</span><span class="s2">(),</span>
+                <span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getQuantity</span><span class="s2">(),</span>
+                <span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getMinStockLevel</span><span class="s2">()</span>
+        <span class="s2">);</span>
+
+        <span class="s3">// Use configured admin email</span>
+        <span class="s1">emailService</span><span class="s2">.</span><span class="s1">sendEmail</span><span class="s2">(</span><span class="s1">adminEmail</span><span class="s2">, </span><span class="s1">subject</span><span class="s2">, </span><span class="s1">message</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;📧 Low Stock Alert Email sent for product: &quot; </span><span class="s2">+ </span><span class="s1">productDTO</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">() + </span><span class="s4">&quot; -&gt; &quot; </span><span class="s2">+ </span><span class="s1">adminEmail</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

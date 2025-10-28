@@ -1,0 +1,116 @@
+<html>
+<head>
+<title>UserDTO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UserDTO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">UserDTO </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">Long id</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String username</span><span class="s2">;   </span><span class="s3">// ✅ changed from name → username</span>
+    <span class="s0">private </span><span class="s1">String email</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String password</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String mobileNo</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String address</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String status</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String role</span><span class="s2">;       </span><span class="s3">// e.g. ADMIN, USER, DEALER</span>
+
+    <span class="s3">// ✅ Default Constructor</span>
+    <span class="s0">public </span><span class="s1">UserDTO</span><span class="s2">() {}</span>
+
+    <span class="s3">// ✅ Parameterized Constructor</span>
+    <span class="s0">public </span><span class="s1">UserDTO</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">, </span><span class="s1">String username</span><span class="s2">, </span><span class="s1">String email</span><span class="s2">, </span><span class="s1">String password</span><span class="s2">,</span>
+                   <span class="s1">String mobileNo</span><span class="s2">, </span><span class="s1">String address</span><span class="s2">, </span><span class="s1">String status</span><span class="s2">, </span><span class="s1">String role</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">id </span><span class="s2">= </span><span class="s1">id</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">username </span><span class="s2">= </span><span class="s1">username</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">email </span><span class="s2">= </span><span class="s1">email</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">password </span><span class="s2">= </span><span class="s1">password</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">mobileNo </span><span class="s2">= </span><span class="s1">mobileNo</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">address </span><span class="s2">= </span><span class="s1">address</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">status </span><span class="s2">= </span><span class="s1">status</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">role </span><span class="s2">= </span><span class="s1">role</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">// ======================</span>
+    <span class="s3">// ✅ Getters and Setters</span>
+    <span class="s3">// ======================</span>
+
+    <span class="s0">public </span><span class="s1">Long getId</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">id</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setId</span><span class="s2">(</span><span class="s1">Long id</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">id </span><span class="s2">= </span><span class="s1">id</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getUsername</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">username</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setUsername</span><span class="s2">(</span><span class="s1">String username</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">username </span><span class="s2">= </span><span class="s1">username</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getEmail</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">email</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setEmail</span><span class="s2">(</span><span class="s1">String email</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">email </span><span class="s2">= </span><span class="s1">email</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getPassword</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">password</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setPassword</span><span class="s2">(</span><span class="s1">String password</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">password </span><span class="s2">= </span><span class="s1">password</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getMobileNo</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">mobileNo</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setMobileNo</span><span class="s2">(</span><span class="s1">String mobileNo</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">mobileNo </span><span class="s2">= </span><span class="s1">mobileNo</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getAddress</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">address</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setAddress</span><span class="s2">(</span><span class="s1">String address</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">address </span><span class="s2">= </span><span class="s1">address</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getStatus</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">status</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">String status</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">status </span><span class="s2">= </span><span class="s1">status</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getRole</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">role</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setRole</span><span class="s2">(</span><span class="s1">String role</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">role </span><span class="s2">= </span><span class="s1">role</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

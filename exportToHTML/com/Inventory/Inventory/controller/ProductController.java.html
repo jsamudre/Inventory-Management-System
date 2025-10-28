@@ -1,0 +1,112 @@
+<html>
+<head>
+<title>ProductController.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ProductController.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">controller</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">BaseResponseDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">ProductDTO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">ProductService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">lombok</span><span class="s2">.</span><span class="s1">RequiredArgsConstructor</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">domain</span><span class="s2">.</span><span class="s1">Page</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">access</span><span class="s2">.</span><span class="s1">prepost</span><span class="s2">.</span><span class="s1">PreAuthorize</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">web</span><span class="s2">.</span><span class="s1">bind</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s1">@RestController</span>
+<span class="s1">@RequestMapping</span><span class="s2">(</span><span class="s3">&quot;/api/products&quot;</span><span class="s2">)</span>
+<span class="s1">@RequiredArgsConstructor</span>
+<span class="s0">public class </span><span class="s1">ProductController </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">ProductService productService</span><span class="s2">;</span>
+
+    <span class="s4">// ✅ Add Product (Admin Only)</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasRole('ADMIN')&quot;</span><span class="s2">)</span>
+    <span class="s1">@PostMapping</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt;&gt; </span><span class="s1">addProduct</span><span class="s2">(</span><span class="s1">@RequestBody ProductDTO productDTO</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">productDTO </span><span class="s2">== </span><span class="s0">null</span><span class="s2">)</span>
+            <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">badRequest</span><span class="s2">()</span>
+                    <span class="s2">.</span><span class="s1">body</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">error</span><span class="s2">(</span><span class="s3">&quot;Product data cannot be empty&quot;</span><span class="s2">));</span>
+
+        <span class="s1">ProductDTO savedProduct </span><span class="s2">= </span><span class="s1">productService</span><span class="s2">.</span><span class="s1">addProduct</span><span class="s2">(</span><span class="s1">productDTO</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span>
+                <span class="s2">.</span><span class="s1">status</span><span class="s2">(</span><span class="s1">HttpStatus</span><span class="s2">.</span><span class="s1">CREATED</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">body</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Product added successfully&quot;</span><span class="s2">, </span><span class="s1">savedProduct</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Get Product by ID</span>
+    <span class="s1">@GetMapping</span><span class="s2">(</span><span class="s3">&quot;/{id}&quot;</span><span class="s2">)</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasAnyRole('ADMIN','DEALER','CUSTOMER')&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt;&gt; </span><span class="s1">getProductById</span><span class="s2">(</span><span class="s1">@PathVariable Long id</span><span class="s2">) {</span>
+        <span class="s1">ProductDTO product </span><span class="s2">= </span><span class="s1">productService</span><span class="s2">.</span><span class="s1">getProductById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Product fetched successfully&quot;</span><span class="s2">, </span><span class="s1">product</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Get All Products</span>
+    <span class="s1">@GetMapping</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasAnyRole('ADMIN','DEALER','CUSTOMER')&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">Page</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt;&gt;&gt; </span><span class="s1">getAllProducts</span><span class="s2">(</span>
+            <span class="s1">@RequestParam</span><span class="s2">(</span><span class="s1">required </span><span class="s2">= </span><span class="s0">false</span><span class="s2">) </span><span class="s1">String category</span><span class="s2">,</span>
+            <span class="s1">@RequestParam</span><span class="s2">(</span><span class="s1">required </span><span class="s2">= </span><span class="s0">false</span><span class="s2">) </span><span class="s1">String brand</span><span class="s2">,</span>
+            <span class="s1">@RequestParam</span><span class="s2">(</span><span class="s1">required </span><span class="s2">= </span><span class="s0">false</span><span class="s2">) </span><span class="s1">Double minPrice</span><span class="s2">,</span>
+            <span class="s1">@RequestParam</span><span class="s2">(</span><span class="s1">required </span><span class="s2">= </span><span class="s0">false</span><span class="s2">) </span><span class="s1">Double maxPrice</span><span class="s2">,</span>
+            <span class="s1">@RequestParam</span><span class="s2">(</span><span class="s1">defaultValue </span><span class="s2">= </span><span class="s3">&quot;0&quot;</span><span class="s2">) </span><span class="s0">int </span><span class="s1">page</span><span class="s2">,</span>
+            <span class="s1">@RequestParam</span><span class="s2">(</span><span class="s1">defaultValue </span><span class="s2">= </span><span class="s3">&quot;10&quot;</span><span class="s2">) </span><span class="s0">int </span><span class="s1">size</span><span class="s2">) {</span>
+
+        <span class="s1">Page</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt; </span><span class="s1">products </span><span class="s2">= </span><span class="s1">productService</span><span class="s2">.</span><span class="s1">getAllProducts</span><span class="s2">(</span><span class="s1">category</span><span class="s2">, </span><span class="s1">brand</span><span class="s2">, </span><span class="s1">minPrice</span><span class="s2">, </span><span class="s1">maxPrice</span><span class="s2">, </span><span class="s1">page</span><span class="s2">, </span><span class="s1">size</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Products fetched successfully&quot;</span><span class="s2">, </span><span class="s1">products</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Update Product</span>
+    <span class="s1">@PutMapping</span><span class="s2">(</span><span class="s3">&quot;/{id}&quot;</span><span class="s2">)</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasRole('ADMIN')&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt;&gt; </span><span class="s1">updateProduct</span><span class="s2">(</span><span class="s1">@PathVariable Long id</span><span class="s2">, </span><span class="s1">@RequestBody ProductDTO productDTO</span><span class="s2">) {</span>
+        <span class="s1">ProductDTO updatedProduct </span><span class="s2">= </span><span class="s1">productService</span><span class="s2">.</span><span class="s1">updateProduct</span><span class="s2">(</span><span class="s1">id</span><span class="s2">, </span><span class="s1">productDTO</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Product updated successfully&quot;</span><span class="s2">, </span><span class="s1">updatedProduct</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Delete Product</span>
+    <span class="s1">@DeleteMapping</span><span class="s2">(</span><span class="s3">&quot;/{id}&quot;</span><span class="s2">)</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasRole('ADMIN')&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt;&gt; </span><span class="s1">deleteProduct</span><span class="s2">(</span><span class="s1">@PathVariable Long id</span><span class="s2">) {</span>
+        <span class="s1">productService</span><span class="s2">.</span><span class="s1">deleteProduct</span><span class="s2">(</span><span class="s1">id</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Product deleted successfully (ID: &quot; </span><span class="s2">+ </span><span class="s1">id </span><span class="s2">+ </span><span class="s3">&quot;)&quot;</span><span class="s2">, </span><span class="s0">null</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ Update Stock (Dealer Only)</span>
+    <span class="s1">@PutMapping</span><span class="s2">(</span><span class="s3">&quot;/{id}/stock&quot;</span><span class="s2">)</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasRole('DEALER')&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt;&gt; </span><span class="s1">updateStock</span><span class="s2">(</span>
+            <span class="s1">@PathVariable Long id</span><span class="s2">,</span>
+            <span class="s1">@RequestParam </span><span class="s0">int </span><span class="s1">change</span><span class="s2">,</span>
+            <span class="s1">@RequestParam Long userId</span><span class="s2">) {</span>
+
+        <span class="s1">productService</span><span class="s2">.</span><span class="s1">updateStock</span><span class="s2">(</span><span class="s1">id</span><span class="s2">, </span><span class="s1">change</span><span class="s2">, </span><span class="s1">userId</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Stock updated successfully for product ID: &quot; </span><span class="s2">+ </span><span class="s1">id</span><span class="s2">, </span><span class="s0">null</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// ✅ NEW (Ticket 14): Low-Stock Products</span>
+    <span class="s1">@GetMapping</span><span class="s2">(</span><span class="s3">&quot;/low-stock&quot;</span><span class="s2">)</span>
+    <span class="s1">@PreAuthorize</span><span class="s2">(</span><span class="s3">&quot;hasAnyRole('ADMIN','DEALER')&quot;</span><span class="s2">)</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">BaseResponseDTO</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt;&gt;&gt; </span><span class="s1">getLowStockProducts</span><span class="s2">() {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ProductDTO</span><span class="s2">&gt; </span><span class="s1">lowStock </span><span class="s2">= </span><span class="s1">productService</span><span class="s2">.</span><span class="s1">getLowStockProducts</span><span class="s2">();</span>
+        <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s1">BaseResponseDTO</span><span class="s2">.</span><span class="s1">success</span><span class="s2">(</span><span class="s3">&quot;✅ Low-stock products fetched successfully&quot;</span><span class="s2">, </span><span class="s1">lowStock</span><span class="s2">));</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

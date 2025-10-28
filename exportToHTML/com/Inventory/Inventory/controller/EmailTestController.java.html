@@ -1,0 +1,59 @@
+<html>
+<head>
+<title>EmailTestController.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+EmailTestController.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">controller</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">Inventory</span><span class="s2">.</span><span class="s1">service</span><span class="s2">.</span><span class="s1">EmailService</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">lombok</span><span class="s2">.</span><span class="s1">RequiredArgsConstructor</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">http</span><span class="s2">.</span><span class="s1">ResponseEntity</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">web</span><span class="s2">.</span><span class="s1">bind</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.*;</span>
+
+<span class="s1">@RestController</span>
+<span class="s1">@RequestMapping</span><span class="s2">(</span><span class="s3">&quot;/api/test-email&quot;</span><span class="s2">)</span>
+<span class="s1">@RequiredArgsConstructor</span>
+<span class="s0">public class </span><span class="s1">EmailTestController </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">EmailService emailService</span><span class="s2">;</span>
+
+    <span class="s4">// ✅ Manual Email Test Endpoint</span>
+    <span class="s1">@GetMapping</span>
+    <span class="s0">public </span><span class="s1">ResponseEntity</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">sendTestEmail</span><span class="s2">(</span>
+            <span class="s1">@RequestParam String to</span>
+    <span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">emailService</span><span class="s2">.</span><span class="s1">sendEmail</span><span class="s2">(</span>
+                    <span class="s1">to</span><span class="s2">,</span>
+                    <span class="s3">&quot;📢 Inventory System Email Test&quot;</span><span class="s2">,</span>
+                    <span class="s3">&quot;&quot;&quot; 
+                    Hello Jyotiraditya 👋 
+                     
+                    This is a test email from your Inventory Management System. 
+                    If you received this, your Spring Mail setup is working perfectly! 
+                     
+                    🚀 Great job setting up Ticket 15! 
+                    &quot;&quot;&quot;</span>
+            <span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">(</span><span class="s3">&quot;✅ Test email sent successfully to: &quot; </span><span class="s2">+ </span><span class="s1">to</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+            <span class="s0">return </span><span class="s1">ResponseEntity</span><span class="s2">.</span><span class="s1">internalServerError</span><span class="s2">()</span>
+                    <span class="s2">.</span><span class="s1">body</span><span class="s2">(</span><span class="s3">&quot;❌ Failed to send test email: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
