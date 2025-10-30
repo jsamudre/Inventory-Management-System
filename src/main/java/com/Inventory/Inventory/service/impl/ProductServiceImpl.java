@@ -146,17 +146,13 @@ public class ProductServiceImpl implements ProductService {
         String subject = "Low Stock Alert: " + productDTO.getName();
         String message = String.format("""
                 Dear Admin,
-
                 The stock level for the following product is below the minimum threshold:
-
                 Product: %s
                 Category: %s
                 Price: %s
                 Quantity: %d
                 Minimum Stock Level: %d
-
                 Please restock soon.
-
                 Regards,
                 Inventory Management System
                 """,
